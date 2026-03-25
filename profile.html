@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>بروفايل {{ data.nickname }} | MQ21</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root { 
+            --gold: #d4af37; --cyan: #00ffff; --bg: #050505; 
+            --card: rgba(15, 15, 15, 0.98); --glass: rgba(255, 255, 255, 0.05);
+            --neon-blue: #00d2ff; --purple: #bc13fe;
+        }
+
+        body { 
+            background: var(--bg); color: white; font-family: 'Segoe UI', Roboto, sans-serif; 
+            margin: 0; padding-bottom: 50px; text-align: center;
+            background-image: radial-gradient(circle at center, #111 0%, #050505 100%);
+            overflow-x: hidden;
+        }
+
+        /* شاشة فك التشفير (تأثير مقتدى الخاص) */
+        #music-unlocker {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            cursor: pointer; backdrop-filter: blur(20px); transition: 0.8s ease-in-out;
+        }
+
+        .cover-photo { 
+            width: 100%; height: 260px; 
+            background: linear-gradient(to bottom, transparent, var(--bg) 98%), 
+                        url('{{ data.cover or "/static/default_cover.jpg" }}') center/cover; 
+            position: relative; border-bottom: 1px solid rgba(212, 175, 55, 0.15); 
+        }
+
+        .back-btn { 
+            position: absolute; top: env(safe-area-inset-top, 25px); right: 20px; background: rgba(0,0,0,0.6); 
+            padding: 8px 18px; border-radius: 50px; color: white; text-decoration: none; font-size: 12px;
+            backdrop-filter: blur(10px); border: 1px solid var(--gold); transition: 0.3s;
+            z-index: 100; font-weight: bold; display: flex; align-items: center; gap: 8px;
+        }
+
+        .profile-card { max-width: 500px; margin: -80px auto 20px; position: relative; padding: 0 20px; }
+
+        /* الأفاتار الملكي */
+        .avatar-wrapper { position: relative; display: inline-block; }
+        .user-avatar { 
+            width: 150px; height: 150px; border-radius: 50%; 
+            border: 4px solid #111; object-fit: cover; background: #000;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 25px rgba(0,0,0,0.9);
+        }
+
+        /* كلاسات المتجر المطبقة */
+        .frame_gold { border: 4px solid var(--gold) !important; box-shadow: 0 0 20px var(--gold) !important; }
+        .frame_neon { border: 4px solid var(--cyan) !important; box-shadow: 0 0 20px var(--cyan) !important; }
+        .glow_gold { text-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold) !important; color: #fff !important; }
+        .glow_neon { text-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan) !important; color: #fff !important; }
+
+        .crown-icon {
+            position: absolute; top: -45px; left: 50%; transform: translateX(-50%);
+            font-size: 40px; color: var(--gold); text-shadow: 0 0 20px var(--gold);
+            z-index: 10; animation: float 3s infinite ease-in-out;
+        }
+
+        /* الـ Level و الـ XP */
+        .level-badge {
+            background: linear-gradient(45deg, #b8860b, var(--gold)); color: black; 
+            padding: 5px 14px; border-radius: 50px; font-weight: 900; font-size: 12px;
+            position: absolute; bottom: 10px; right: 0; border: 3px solid var(--bg);
+        }
+
+        .xp-container { 
+            margin: 25px 0 10px; background: #0a0a0a; border-radius: 50px; 
+            height: 10px; border: 1px solid #222; overflow: hidden;
+        }
+        .xp-bar { 
+            background: linear-gradient(90deg, var(--gold), var(--cyan)); 
+            height: 100%; width: 0%; transition: 2s cubic-bezier(0.1, 0.5, 0.1, 1); 
+        }
+
+        /* الصناديق */
+        .grid-info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+        .info-item { 
+            background: var(--card); padding: 15px; border-radius: 20px; 
+            border: 1px solid #1a1a1a; border-bottom: 3px solid var(--gold);
+        }
+        .info-item i { color: var(--gold); margin-bottom: 5px; font-size: 16px; display: block; }
+        .info-item span { color: white; font-weight: bold; font-size: 15px; }
+        .info-item small { color: #666; font-size: 10px; display: block; margin-top: 3px; }
+
+        .bio-section { 
+            background: var(--card); padding: 25px; border-radius: 25px; 
+            margin: 20px 0; text-align: right; border: 1px solid #1a1a1a;
+            font-style: italic; line-height: 1.6; color: #ccc;
+        }
+
+        /* مشغل الموسيقى الملكي */
+        .music-panel { 
+            background: rgba(20,20,20,0.5); padding: 15px; border-radius: 25px; 
+            border: 1px solid rgba(212, 175, 55, 0.1); margin: 20px 0;
+        }
+        audio { width: 100%; height: 35px; filter: invert(1) opacity(0.7); }
+
+        /* تعديل البيانات */
+        .edit-panel { 
+            background: #080808; border-radius: 30px; padding: 25px; 
+            border: 1px solid #111; margin-top: 40px; text-align: right;
+        }
+        .form-group { margin-bottom: 20px; }
+        label { font-size: 13px; color: var(--gold); margin-bottom: 8px; display: block; }
+        input, textarea { 
+            width: 100%; background: #000; border: 1px solid #222; color: white; 
+            padding: 14px; border-radius: 15px; box-sizing: border-box; outline: none;
+        }
+        .btn-king { 
+            background: linear-gradient(90deg, #d4af37, #f1c40f); color: black; border: none; padding: 16px; 
+            width: 100%; border-radius: 18px; font-weight: 900; cursor: pointer; font-size: 16px; margin-top: 10px;
+        }
+
+        @keyframes float { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
+    </style>
+</head>
+<body>
+
+    {% if data.music_url %}
+    <div id="music-unlocker" onclick="initProfile()">
+        <div class="animate__animated animate__pulse animate__infinite">
+            <i class="fas fa-lock" style="font-size: 60px; color: var(--gold);"></i>
+            <h2 style="color: white; margin-top: 15px;">انقر لفك شيفرة المملكة</h2>
+            <p style="color: #666; font-size: 14px;">استكشف عالم @{{ data.username }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="cover-photo">
+        <a href="/chat" class="back-btn"><i class="fas fa-arrow-right"></i> العودة للدردشة</a>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar-wrapper">
+            {% if 'إدارة' in data.role or data.username|lower == 'mq21' %}
+                <i class="fas fa-crown crown-icon"></i>
+            {% endif %}
+
+            <img src="{{ data.avatar or '/static/default.jpg' }}" class="user-avatar {{ data.frame_class or '' }}">
+            <div class="level-badge">LVL {{ (data.points // 100) + 1 }}</div>
+        </div>
+
+        <h2 style="color: white; margin: 15px 0 5px; font-size: 26px;">
+            <span class="{{ data.glow_class or '' }}">{{ data.nickname }}</span>
+        </h2>
+
+        <div style="background: rgba(212, 175, 55, 0.08); display: inline-block; padding: 4px 15px; border-radius: 50px; border: 1px solid rgba(212, 175, 55, 0.2);">
+            <p style="color: var(--gold); font-size: 12px; font-weight: bold; margin: 0;">
+                <i class="fas fa-shield-halved"></i> {{ data.role or "مواطن" }}
+            </p>
+        </div>
+
+        <div class="xp-container">
+            <div class="xp-bar" id="xpBar"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 10px; color: #555; font-weight: bold;">
+            <span>الخبرة: {{ data.points % 100 }} / 100 XP</span>
+            <span style="color: var(--cyan);">{{ 100 - (data.points % 100) }} نقطة للمستوى التالي</span>
+        </div>
+
+        <div class="grid-info">
+            <div class="info-item">
+                <i class="fas fa-id-badge"></i>
+                <span>#{{ (data.username|length * 777) }}</span>
+                <small>رقم الهوية</small>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-coins"></i>
+                <span style="color: var(--cyan);">{{ data.points }}</span>
+                <small>الرصيد الملكي</small>
+            </div>
+        </div>
+
+        <div class="bio-section animate__animated animate__fadeInUp">
+            "{{ data.bio or 'لا يوجد وصف سيادي لهذا البروفايل بعد..' }}"
+        </div>
+
+        {% if data.music_url %}
+        <div class="music-panel">
+            <audio id="bgMusic" loop>
+                <source src="{{ data.music_url }}" type="audio/mpeg">
+            </audio>
+            <div style="font-size: 11px; color: var(--gold); margin-bottom: 5px;">
+                <i class="fas fa-music"></i> الموسيقى الرسمية للبروفايل
+            </div>
+        </div>
+        {% endif %}
+
+        {# تعديل البيانات للمالك فقط #}
+        {% if session['username'] == data.username or session['username'] == 'mq21' %}
+        <div class="edit-panel">
+            <h3 style="color: var(--gold); margin-top: 0;"><i class="fas fa-edit"></i> تعديل السيرة الملكية</h3>
+            <form action="/update_profile" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="target_username" value="{{ data.username }}">
+                <div class="form-group">
+                    <label>اللقب (الاسم المستعار):</label>
+                    <input type="text" name="nickname" value="{{ data.nickname }}" required>
+                </div>
+                <div class="form-group">
+                    <label>الوصف (Bio):</label>
+                    <textarea name="bio" rows="2">{{ data.bio }}</textarea>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                    <label style="cursor: pointer; background: #111; padding: 12px; border-radius: 12px; font-size: 11px; text-align: center;">
+                         تغيير الصورة <input type="file" name="avatar_file" hidden>
+                    </label>
+                    <label style="cursor: pointer; background: #111; padding: 12px; border-radius: 12px; font-size: 11px; text-align: center;">
+                         تغيير الغلاف <input type="file" name="cover_file" hidden>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>رابط موسيقى MP3:</label>
+                    <input type="url" name="music_url" value="{{ data.music_url }}" placeholder="https://...">
+                </div>
+                <button type="submit" class="btn-king">حفظ التغييرات السيادية</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // تحديث شريط الـ XP عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            const points = parseInt("{{ data.points or 0 }}");
+            const xpPercentage = points % 100;
+            setTimeout(() => {
+                const bar = document.getElementById('xpBar');
+                if(bar) bar.style.width = xpPercentage + '%';
+            }, 300);
+        });
+
+        function initProfile() {
+            const audio = document.getElementById('bgMusic');
+            const unlocker = document.getElementById('music-unlocker');
+            if (audio) audio.play().catch(e => console.log("Audio play blocked"));
+            if (unlocker) {
+                unlocker.style.opacity = '0';
+                setTimeout(() => unlocker.style.display = 'none', 800);
+            }
+        }
+    </script>
+</body>
+</html>

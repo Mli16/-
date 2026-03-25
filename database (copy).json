@@ -1,0 +1,186 @@
+{
+    "users": {
+        "MQ21": {
+            "username": "MQ21",
+            "password": "364712",
+            "nickname": "MUQTADA 👑",
+            "role": "صاحب الموقع (Owner) 👑",
+            "user_id": "3904485182",
+            "points": 50020,
+            "bio": "النجاح لا يحتاج إلى أقدام بل إلى إقدام.",
+            "avatar": "/static/uploads/av_MQ21.png",
+            "cover": "/static/uploads/co_MQ21_a946.jpeg",
+            "music_url": "https://b.top4top.io/m_3736y801w0.m4a",
+            "frame_class": "frame-gold",
+            "glow_class": "glow-gold",
+            "banner_class": "banner-royal",
+            "color": "gold",
+            "age": "20",
+            "country": "العراق",
+            "status": "أعزب",
+            "horoscope": "الحمل",
+            "is_muted": false,
+            "is_banned": false,
+            "join_date": "2026/03/24",
+            "last_seen_full": "2026-03-25 22:15:00",
+            "daily_claim": "2026-03-25"
+        },
+        "BOT": {
+            "username": "BOT",
+            "password": "system_no_pass",
+            "nickname": "🛡️ بوت MQ21",
+            "role": "حارس الإمبراطورية 🤖",
+            "user_id": "0000",
+            "points": 999999,
+            "bio": "أنا الحارس الذكي الخاص بـ مقتدى علي. أحمي الشات من المتجاوزين!",
+            "avatar": "/static/bot_avatar.png",
+            "frame_class": "frame-neon",
+            "glow_class": "glow-neon",
+            "banner_class": "",
+            "is_muted": false,
+            "is_banned": false,
+            "status": "نشط 24/7"
+        },
+        "guest_180": {
+            "username": "guest_180",
+            "password": "guest_password_mq21",
+            "nickname": "ضيف_الملك",
+            "role": "عضو إمبراطوري",
+            "user_id": "7649254360",
+            "points": 150,
+            "bio": "مرحباً بك في إمبراطورية MQ21 الشخصية..",
+            "avatar": "",
+            "frame_class": "",
+            "glow_class": "",
+            "banner_class": "",
+            "is_muted": false,
+            "is_banned": false,
+            "last_room": "العامة"
+        }
+    },
+    "rooms": [
+        "العامة",
+        "العراق 🇮🇶",
+        "بغداد 🏰",
+        "المبرمجين 💻",
+        "المسابقات 🏆",
+        "السعودية 🇸🇦",
+        "مصر 🇪🇬"
+    ],
+    "messages": [
+        {
+            "username": "BOT",
+            "nickname": "🛡️ بوت MQ21",
+            "content": "تم تشغيل نظام الحماية.. أهلاً بك يا مقتدى في عرشك! 👑",
+            "room": "العامة",
+            "time": "22:00",
+            "type": "system"
+        },
+        {
+            "username": "MQ21",
+            "nickname": "MUQTADA 👑",
+            "avatar": "/static/uploads/av_MQ21.png",
+            "content": "أهلاً بالجميع في إمبراطوريتي المتواضعة 🚀",
+            "glow_class": "glow-gold",
+            "room": "العامة",
+            "time": "10:20 PM",
+            "type": "user"
+        },
+        {
+            "username": "MQ21",
+            "nickname": "MUQTADA 👑",
+            "avatar": "/static/uploads/av_MQ21.png",
+            "frame_class": "frame-gold",
+            "glow_class": "glow-gold",
+            "content": "هلا",
+            "media": "",
+            "room": "العامة",
+            "time": "08:06 PM"
+        },
+        {
+            "username": "MQ21",
+            "nickname": "MUQTADA 👑",
+            "avatar": "/static/uploads/av_MQ21.png",
+            "frame_class": "frame-gold",
+            "glow_class": "glow-gold",
+            "content": "شلونكم",
+            "media": "",
+            "room": "العامة",
+            "time": "08:06 PM"
+        },
+        {
+            "username": "MQ21",
+            "nickname": "MUQTADA 👑",
+            "avatar": "/static/uploads/av_MQ21.png",
+            "frame_class": "frame-gold",
+            "glow_class": "glow-gold",
+            "content": "هه",
+            "media": "",
+            "room": "العامة",
+            "time": "08:15 PM"
+        }
+    ],
+    "wall_posts": [
+        {
+            "post_id": "p1",
+            "username": "MQ21",
+            "nickname": "MUQTADA 👑",
+            "content": "تم تحديث نظام الحماية (ChatIraq) وتعديل واجهة البروفايل بنجاح!",
+            "time": "2026-03-25",
+            "likes": 12
+        }
+    ],
+    "settings": {
+        "bg_url": "https://wallpaperaccess.com/full/1567831.jpg",
+        "announcement": "مرحباً بكم في إمبراطورية مقتدى علي MQ21 - شات العراق الأول 🇮🇶",
+        "maintenance": false,
+        "min_points_to_chat": 0,
+        "bot_protection_level": "High"
+    },
+    "promo_codes": {
+        "MQ2026": {
+            "points": 500,
+            "used_by": []
+        },
+        "KING": {
+            "points": 1000,
+            "used_by": [
+                "MQ21"
+            ]
+        }
+    },
+    "shop_items": {
+        "frame-gold": {
+            "name": "الإطار الملكي الذهبي",
+            "price": 1500,
+            "type": "frame"
+        },
+        "frame-neon": {
+            "name": "إطار السيان النيون",
+            "price": 1200,
+            "type": "frame"
+        },
+        "glow-gold": {
+            "name": "توهج الذهب الملكي",
+            "price": 2500,
+            "type": "effect"
+        },
+        "glow-neon": {
+            "name": "توهج النيون الصاخب",
+            "price": 2000,
+            "type": "effect"
+        },
+        "banner-royal": {
+            "name": "بنر العرش الملكي",
+            "price": 5000,
+            "type": "banner"
+        }
+    },
+    "logs": [
+        {
+            "time": "2026-03-25 14:25",
+            "user": "MQ21",
+            "action": "شراء glow-gold"
+        }
+    ]
+}

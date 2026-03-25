@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>لوحة تحكم الإمبراطور | MQ21</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root { 
+            --gold: #d4af37; --cyan: #00ffff; --bg: #050505; --card: #111; 
+            --red: #ff4d4d; --green: #2ecc71; --glass: rgba(255, 215, 0, 0.05);
+        }
+
+        body { 
+            background: var(--bg); color: white; font-family: 'Segoe UI', sans-serif; 
+            margin: 0; padding: env(safe-area-inset-top) 15px 80px;
+            background-image: radial-gradient(circle at top right, #1a1500 0%, #050505 100%);
+            background-attachment: fixed; min-height: 100vh;
+        }
+
+        .header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            border-bottom: 2px solid var(--gold); padding: 15px 0; margin-bottom: 25px; 
+        }
+        .header h1 { color: var(--gold); margin: 0; font-size: 18px; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+
+        /* الإحصائيات */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 25px; }
+        .stat-card { 
+            background: var(--card); padding: 15px 10px; border-radius: 18px; 
+            border: 1px solid #222; text-align: center; position: relative; overflow: hidden;
+        }
+        .stat-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--gold); opacity: 0.3; }
+        .stat-card h2 { margin: 5px 0; font-size: 20px; color: #fff; font-weight: 900; }
+        .stat-card p { margin: 0; font-size: 9px; color: #666; font-weight: bold; }
+
+        .admin-section { 
+            background: var(--card); padding: 20px; border-radius: 22px; 
+            margin-bottom: 20px; border: 1px solid #222; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .admin-section h3 { border-right: 4px solid var(--gold); padding-right: 12px; font-size: 15px; color: var(--gold); margin-bottom: 20px; margin-top: 0; }
+
+        /* الجدول */
+        .table-wrapper { overflow-x: auto; border-radius: 15px; background: #000; border: 1px solid #222; }
+        table { width: 100%; border-collapse: collapse; min-width: 550px; }
+        th { background: #151515; color: var(--gold); padding: 12px; text-align: right; font-size: 11px; }
+        td { padding: 12px; border-bottom: 1px solid #111; font-size: 12px; color: #ddd; }
+
+        .user-cell { display: flex; align-items: center; gap: 10px; }
+        .user-cell img { width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--gold); }
+
+        input, select, textarea { 
+            background: #0a0a0a; border: 1px solid #333; color: white; 
+            padding: 10px; border-radius: 12px; font-size: 13px; outline: none; width: 100%; box-sizing: border-box;
+        }
+        input:focus { border-color: var(--gold); background: #000; }
+
+        .btn { 
+            padding: 10px; border-radius: 10px; border: none; cursor: pointer; 
+            font-weight: bold; font-size: 12px; transition: 0.3s; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-save { background: var(--gold); color: black; }
+        .btn-ban { background: #1a0000; color: var(--red); border: 1px solid var(--red); }
+        .btn-code { background: linear-gradient(45deg, var(--gold), #f9f295); color: #000; width: 100%; margin-top: 10px; font-size: 14px; }
+
+        /* أكواد الهدايا */
+        .code-list { max-height: 150px; overflow-y: auto; margin-top: 15px; }
+        .code-item {
+            display: flex; justify-content: space-between; background: #0a0a0a; 
+            padding: 10px 15px; border-radius: 12px; margin-bottom: 8px; border: 1px solid #222; align-items: center;
+        }
+
+        /* بوت الحماية */
+        .bot-status { display: flex; align-items: center; gap: 10px; background: #001a1a; padding: 15px; border-radius: 15px; border: 1px solid var(--cyan); }
+    </style>
+</head>
+<body>
+
+    <div class="header animate__animated animate__fadeIn">
+        <h1><i class="fas fa-shield-halved"></i> مركز قيادة MQ21</h1>
+        <a href="/chat" style="color: #666; text-decoration: none; font-size: 13px;"><i class="fas fa-arrow-left"></i> عودة للشات</a>
+    </div>
+
+    <div class="stats-grid animate__animated animate__fadeInUp">
+        <div class="stat-card">
+            <i class="fas fa-users" style="color: var(--gold);"></i>
+            <h2>{{ users|length }}</h2>
+            <p>الرعايا</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-circle-check" style="color: var(--green);"></i>
+            <h2>{{ online_count or 1 }}</h2>
+            <p>متصل الآن</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-ticket" style="color: var(--cyan);"></i>
+            <h2>{{ codes|length }}</h2>
+            <p>أكواد فعالة</p>
+        </div>
+    </div>
+
+    <div class="admin-section animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+        <h3><i class="fas fa-crown"></i> إدارة شؤون الرعايا</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>المستخدم</th>
+                        <th>الرتبة السيادية</th>
+                        <th>الذهب</th>
+                        <th>الحالة</th>
+                        <th>إجراء</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for username, u in users.items() %}
+                    {% if username.lower() != 'mq21' %}
+                    <tr>
+                        <form action="/admin/update_user" method="POST">
+                            <input type="hidden" name="target_user" value="{{ username }}">
+                            <td>
+                                <div class="user-cell">
+                                    <img src="{{ u.avatar or '/static/default.jpg' }}">
+                                    <div>
+                                        <div style="font-weight: bold; color: #fff;">{{ u.nickname }}</div>
+                                        <small style="color: #666;">@{{ username }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <select name="role">
+                                    <option value="عضو" {% if u.role == 'عضو' %}selected{% endif %}>عضو</option>
+                                    <option value="مشرف 🛡️" {% if u.role == 'مشرف 🛡️' %}selected{% endif %}>مشرف 🛡️</option>
+                                    <option value="نائب 👑" {% if u.role == 'نائب 👑' %}selected{% endif %}>نائب 👑</option>
+                                    <option value="إدارة" {% if u.role == 'إدارة' %}selected{% endif %}>إدارة</option>
+                                </select>
+                            </td>
+                            <td><input type="number" name="points" value="{{ u.points }}" style="width: 70px;"></td>
+                            <td>
+                                <select name="is_muted">
+                                    <option value="0" {% if not u.is_muted %}selected{% endif %}>نشط</option>
+                                    <option value="1" {% if u.is_muted %}selected{% endif %}>مكتوم 🔇</option>
+                                </select>
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 5px;">
+                                    <button type="submit" class="btn btn-save"><i class="fas fa-save"></i></button>
+                                    <button type="button" onclick="confirmBan('{{ username }}')" class="btn btn-ban"><i class="fas fa-gavel"></i></button>
+                                </div>
+                            </td>
+                        </form>
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr; gap: 15px;">
+
+        <div class="admin-section animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+            <h3><i class="fas fa-magic"></i> الخزانة الملكية (أكواد)</h3>
+            <form action="/admin/create_code" method="POST">
+                <input type="text" name="code_name" placeholder="كود الهدية (مثال: MQ_GOLD)" required style="margin-bottom: 10px;">
+                <input type="number" name="code_points" placeholder="عدد النقاط" required style="margin-bottom: 10px;">
+                <button type="submit" class="btn btn-code">إصدار مرسوم ملكي بالذهب</button>
+            </form>
+            <div class="code-list">
+                {% for c, p in codes.items() %}
+                <div class="code-item">
+                    <span><i class="fas fa-key" style="color:var(--gold)"></i> <b>{{ c }}</b></span>
+                    <span>{{ p }} 💎 <a href="/admin/del_code/{{ c }}" style="color: var(--red); margin-right:10px;"><i class="fas fa-trash-alt"></i></a></span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="admin-section animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+            <h3><i class="fas fa-gears"></i> إعدادات المملكة</h3>
+            <div class="bot-status" style="margin-bottom: 15px;">
+                <i class="fas fa-robot fa-2x" style="color: var(--cyan);"></i>
+                <div>
+                    <div style="font-size: 13px; font-weight: bold;">بوت الحماية "ChatIraq"</div>
+                    <div style="font-size: 10px; color: var(--green);">يعمل الآن بنشاط 🛡️</div>
+                </div>
+            </div>
+            <form action="/admin/save_settings" method="POST">
+                <label style="font-size: 11px; color: #777;">خلفية الغرف الرئيسية (URL):</label>
+                <input type="text" name="bg_url" value="{{ settings.bg_url }}" style="margin: 5px 0 15px;">
+
+                <label style="font-size: 11px; color: #777;">رسالة الترحيب التلقائية:</label>
+                <textarea name="announcement" rows="3">{{ settings.announcement }}</textarea>
+
+                <button type="submit" class="btn btn-save" style="width: 100%; margin-top: 15px; height: 50px; font-size: 14px;">تحديث قوانين المملكة</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function confirmBan(user) {
+            if(confirm(`يا إمبراطور مقتدى، هل تريد نفي @${user} من المملكة نهائياً؟`)) {
+                window.location.href = `/admin/ban/${user}`;
+            }
+        }
+    </script>
+</body>
+</html>

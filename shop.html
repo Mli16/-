@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>متجر الإمبراطورية الملكي | MQ21</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root { 
+            --cyan: #00ffff; --gold: #ffd700; --bg: #030303; --card: #0a0a0a; 
+            --neon-purple: #bc13fe; --red: #ff4d4d; --glass: rgba(255, 255, 255, 0.02);
+        }
+
+        body { 
+            background: var(--bg); color: white; font-family: 'Segoe UI', Roboto, sans-serif; 
+            margin: 0; padding: env(safe-area-inset-top) 15px calc(100px + env(safe-area-inset-bottom)); 
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+            background-attachment: fixed; min-height: 100vh;
+        }
+
+        .header { text-align: center; padding: 25px 0; }
+        .header h2 { 
+            margin: 0; font-size: 24px; font-weight: 900;
+            background: linear-gradient(to bottom, #fff 30%, var(--gold) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* بطاقة الرصيد */
+        .balance-card { 
+            background: linear-gradient(135deg, rgba(20,20,20,0.9), rgba(10,10,10,0.9));
+            backdrop-filter: blur(15px); padding: 20px; border-radius: 25px; 
+            text-align: center; border: 1px solid rgba(255, 215, 0, 0.2); 
+            margin-bottom: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .shop-section { margin-bottom: 35px; }
+        .section-title { 
+            font-size: 15px; color: var(--gold); border-right: 4px solid var(--gold); 
+            padding: 5px 15px; margin-bottom: 20px; font-weight: bold;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.05), transparent);
+        }
+
+        .items-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .item-card { 
+            background: var(--card); border-radius: 20px; padding: 15px 10px; 
+            text-align: center; border: 1px solid #1a1a1a; position: relative;
+            transition: 0.3s; overflow: hidden;
+        }
+
+        /* معاينة الإطارات */
+        .preview-box { 
+            width: 65px; height: 65px; margin: 0 auto 12px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            background: #000; border: 2px solid #222; overflow: hidden;
+        }
+        .frame_gold { border: 3px solid var(--gold) !important; box-shadow: 0 0 15px var(--gold); }
+        .frame_neon { border: 3px solid var(--cyan) !important; box-shadow: 0 0 15px var(--cyan); }
+
+        /* معاينة التوهج */
+        .glow-preview { font-weight: bold; font-size: 16px; margin: 15px 0; display: block; }
+        .glow_gold { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+        .glow_neon { color: var(--cyan); text-shadow: 0 0 10px var(--cyan); }
+
+        .price { color: var(--gold); font-size: 14px; font-weight: 800; display: block; margin: 8px 0; }
+
+        .btn-buy { 
+            width: 90%; padding: 10px; border-radius: 12px; border: none; 
+            font-weight: bold; cursor: pointer; font-size: 12px;
+            background: linear-gradient(45deg, #222, #333); color: #fff; transition: 0.3s;
+        }
+        .btn-buy:active { transform: scale(0.9); }
+        .btn-owner { 
+            background: linear-gradient(45deg, var(--gold), #f9f295) !important; 
+            color: #000 !important; box-shadow: 0 0 10px var(--gold); 
+        }
+
+        /* شريط التنقل السفلي */
+        .nav-bar { 
+            position: fixed; bottom: 20px; left: 5%; width: 90%; 
+            background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(20px); 
+            display: flex; justify-content: space-around; padding: 10px 0; 
+            border-radius: 20px; border: 1px solid rgba(255, 215, 0, 0.2); z-index: 1000;
+        }
+        .nav-bar a { color: #555; text-decoration: none; font-size: 10px; text-align: center; flex: 1; }
+        .nav-bar a i { font-size: 18px; margin-bottom: 3px; display: block; }
+        .nav-bar a.active { color: var(--gold); }
+
+        .badge-limited {
+            position: absolute; top: 8px; right: -28px; background: var(--red);
+            color: white; font-size: 8px; padding: 2px 30px; transform: rotate(45deg);
+            box-shadow: 0 0 10px rgba(255,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2 class="animate__animated animate__fadeInDown"><i class="fas fa-crown"></i> متجر الإمبراطورية</h2>
+    </div>
+
+    <div class="balance-card animate__animated animate__zoomIn">
+        <div style="display: flex; justify-content: space-around; align-items: center;">
+            <div>
+                <span style="font-size: 10px; color: #888;">رصيد الذهب</span>
+                <div style="font-size: 22px; font-weight: 900; color: var(--gold); margin-top: 3px;">
+                    {{ data.points }} <i class="fas fa-coins"></i>
+                </div>
+            </div>
+            <div style="width: 1px; height: 35px; background: #222;"></div>
+            <div>
+                <span style="font-size: 10px; color: #888;">المستوى</span>
+                <div style="font-size: 22px; font-weight: 900; color: var(--cyan); margin-top: 3px;">
+                    LVL {{ (data.points // 100) + 1 }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="shop-section">
+        <div class="section-title"><i class="fas fa-gem"></i> إطارات البروفايل</div>
+        <div class="items-grid">
+            <div class="item-card">
+                <div class="preview-box frame_gold">
+                    <img src="{{ data.avatar or '/static/default.jpg' }}" width="100%">
+                </div>
+                <span style="font-size: 13px;">الإطار الملكي</span>
+                <span class="price">1,500 <i class="fas fa-coins"></i></span>
+                <button class="btn-buy {% if 'إدارة' in data.role or data.username.lower() == 'mq21' %}btn-owner{% endif %}" 
+                        onclick="buyItem(1500, 'frame_gold', 'الإطار الملكي')">
+                    {% if 'إدارة' in data.role or data.username.lower() == 'mq21' %} تفعيل للإمبراطور {% else %} شراء {% endif %}
+                </button>
+            </div>
+
+            <div class="item-card">
+                <div class="badge-limited">نادر</div>
+                <div class="preview-box frame_neon">
+                    <img src="{{ data.avatar or '/static/default.jpg' }}" width="100%">
+                </div>
+                <span style="font-size: 13px;">سراب النيون</span>
+                <span class="price">2,500 <i class="fas fa-coins"></i></span>
+                <button class="btn-buy" onclick="buyItem(2500, 'frame_neon', 'سراب النيون')">اقتناء</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="shop-section">
+        <div class="section-title"><i class="fas fa-magic"></i> توهج الأسماء</div>
+        <div class="items-grid">
+            <div class="item-card">
+                <span class="glow-preview glow_gold">{{ data.nickname }}</span>
+                <span style="font-size: 13px;">توهج ذهبي</span>
+                <span class="price">1,000 <i class="fas fa-coins"></i></span>
+                <button class="btn-buy" onclick="buyItem(1000, 'glow_gold', 'التوهج الذهبي')">تفعيل</button>
+            </div>
+
+            <div class="item-card">
+                <span class="glow-preview glow_neon">{{ data.nickname }}</span>
+                <span style="font-size: 13px;">توهج النيون</span>
+                <span class="price">1,000 <i class="fas fa-coins"></i></span>
+                <button class="btn-buy" onclick="buyItem(1000, 'glow_neon', 'توهج النيون')">تفعيل</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <a href="/chat"><i class="fas fa-comments"></i>الدردشة</a>
+        <a href="/wall"><i class="fas fa-images"></i>الحائط</a>
+        <a href="/shop" class="active"><i class="fas fa-gem"></i>المتجر</a>
+        <a href="/profile/{{ data.username }}"><i class="fas fa-user-circle"></i>بروفايلي</a>
+    </div>
+
+    <script>
+        async function buyItem(price, itemId, itemName) {
+            const currentPoints = parseInt("{{ data.points }}");
+            const isOwner = "{{ data.role }}".includes("إدارة") || "{{ data.username }}".toLowerCase() === "mq21";
+
+            if (!isOwner && currentPoints < price) {
+                alert("رصيدك من الذهب لا يكفي! استمر بالتفاعل لجمع المزيد 💰");
+                return;
+            }
+
+            let msg = isOwner ? `تفعيل "${itemName}" مجاناً للإمبراطور؟` : `تأكيد شراء "${itemName}" مقابل ${price} ذهبة؟`;
+
+            if(confirm(msg)) {
+                if (window.navigator.vibrate) window.navigator.vibrate([50, 30, 50]); 
+                processPurchase(isOwner ? 0 : price, itemId);
+            }
+        }
+
+        async function processPurchase(price, itemId) {
+            try {
+                const response = await fetch('/buy', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    body: `item_id=${itemId}&price=${price}`
+                });
+
+                const result = await response.json();
+                if(result.success) {
+                    alert("✨ مبروك! تم التفعيل بنجاح.");
+                    location.reload();
+                } else {
+                    alert("⚠️ " + result.msg);
+                }
+            } catch (error) {
+                alert("❌ حدث خطأ في الاتصال بالسيرفر!");
+            }
+        }
+    </script>
+</body>
+</html>
